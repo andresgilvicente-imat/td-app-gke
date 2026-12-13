@@ -27,7 +27,9 @@ jobs:
         install_components: "gke-gcloud-auth-plugin"
 
     - name: Configure Docker
-      run: gcloud auth configure-docker gcr.io
+      run: |
+        gcloud auth configure-docker gcr.io
+        gcloud auth configure-docker us-central1-docker.pkg.dev
 
     - name: Build and push Docker image
       run: |
@@ -35,6 +37,9 @@ jobs:
         docker build -t $IMAGE_NAME:latest .
         docker push $IMAGE_NAME:$GITHUB_SHA
         docker push $IMAGE_NAME:latest
+
+        docker build -t us-central1-docker.pkg.dev/imat-td-2026-202304626/my-repo/python-appgke:latest .
+        docker push us-central1-docker.pkg.dev/imat-td-2026-202304626/my-repo/python-appgke:latest
 
     - name: Deploy to GKE
       env:
